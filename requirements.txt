@@ -1,0 +1,13 @@
+ultralytics==8.4.118
+torch>=2.6
+torchvision
+pycocotools
+faster-coco-eval
+numpy
+scipy
+pandas
+statsmodels
+pingouin
+matplotlib
+opencv-python
+pillow

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.log
+.venv/
+
+# only best.pt of each run is kept
+runs/**/last.pt
+runs/**/*_test/
+runs/**/*_test_coco/
+
+# Ultralytics downloads the pre-trained weights automatically
+yolo*.pt
+
+# stored predictions and analysis output
+analysis/val/
+analysis/out/
