@@ -71,7 +71,8 @@ tdw-yolo/
 | Dataset | Models | Seeds |
 |---|---|---|
 | VisDrone, AI-TOD, SIMD, DOTA | `baseline` (YOLOv11n), `p2` (YOLOv11n-P2), `tdw` (**TDW-YOLO**) | 0, 1, 2 |
-| VisDrone | ablation: `cls_pw`, `dysample`, `dys_clspw`, `p2_dys_clspw`, `p2_h64`, `p2cls_h64`, `p2dys_h64` | 0 |
+| VisDrone | ablation: `p2_h64` (P2 + DetectW), `p2dys_h64` (P2 + DySample + DetectW) | 0, 1, 2 |
+| VisDrone | ablation: `cls_pw`, `dysample`, `dys_clspw`, `p2_dys_clspw`, `p2cls_h64` | 0 |
 | VisDrone | `tdw_lvl`, TDW-YOLO with the level constraint (not adopted) | 0, 1, 2 |
 
 ## Installation
