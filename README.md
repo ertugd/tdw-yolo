@@ -1,5 +1,9 @@
 # TDW-YOLO: A Width-Preserving Lightweight Detector for Tiny Objects in Remote Sensing Images
 
+![Detections on a VisDrone test image](assets/detections.jpg)
+
+*VisDrone2019-DET test-dev image, confidence ≥ 0.25. Left: ground truth. Middle: YOLOv11n. Right: TDW-YOLO. Green: correct; red: false detection; yellow dashed: missed object. Image from the VisDrone dataset (Zhu et al., 2021).*
+
 TDW-YOLO is a lightweight detector for small and tiny objects in UAV and satellite images. It is based on YOLOv11n (Ultralytics) and adds three parts:
 
 | Part | What it does |
