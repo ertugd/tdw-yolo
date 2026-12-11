@@ -180,7 +180,9 @@ def mcnemar_all(oa, ob, img, sel=None):
     xa = np.bincount(inv, a); xb = np.bincount(inv, b); nn = np.bincount(inv)
     d = xa - xb  # = b_i - c_i
     K = len(ug)
-    chi_d = float(d.sum() ** 2 / (d ** 2).sum()) if (d ** 2).sum() > 0 else 0.0
+    # Durkalski et al. (2003): per-cluster difference divided by the cluster size n_k
+    dn = d / nn
+    chi_d = float(dn.sum() ** 2 / (dn ** 2).sum()) if (dn ** 2).sum() > 0 else 0.0
     p_d = float(stats.chi2.sf(chi_d, 1))
     # Obuchowski: z for difference in clustered proportions
     N = nn.sum(); pa = xa.sum() / N; pb = xb.sum() / N

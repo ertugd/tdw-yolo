@@ -1,4 +1,4 @@
-# TDW-YOLO: A Lightweight Detector for Tiny Objects in Remote Sensing Images
+# TDW-YOLO: A Width-Preserving Lightweight Detector for Tiny Objects in Remote Sensing Images
 
 TDW-YOLO is a lightweight detector for small and tiny objects in UAV and satellite images. It is based on YOLOv11n (Ultralytics) and adds three parts:
 
@@ -71,7 +71,7 @@ tdw-yolo/
 | Dataset | Models | Seeds |
 |---|---|---|
 | VisDrone, AI-TOD, SIMD, DOTA | `baseline` (YOLOv11n), `p2` (YOLOv11n-P2), `tdw` (**TDW-YOLO**) | 0, 1, 2 |
-| VisDrone | ablation: `p2_h64` (P2 + DetectW), `p2dys_h64` (P2 + DySample + DetectW) | 0, 1, 2 |
+| VisDrone | ablation: `p2_h64` (T + W), `p2dys_h64` (T + D + W) | 0, 1, 2 |
 | VisDrone | ablation: `cls_pw`, `dysample`, `dys_clspw`, `p2_dys_clspw`, `p2cls_h64` | 0 |
 | VisDrone | `tdw_lvl`, TDW-YOLO with the level constraint (not adopted) | 0, 1, 2 |
 
@@ -144,17 +144,17 @@ python gradcam.py visdrone 100 vis visdrone__baseline_s0 visdrone__tdw_s0
 python cam_stats.py vis visdrone__baseline_s0 visdrone__tdw_s0
 python fig_size.py ; python fig_class.py ; python fig_arch.py
 python qual.py visdrone visdrone__baseline_s0 YOLOv11n visdrone__tdw_s0 TDW-YOLO out/qual.pdf 20 130 \
-       0000063_08000_d_0000009 0000320_04050_d_0000012 9999952_00000_d_0000245
+       0000063_08000_d_0000009 0000320_04050_d_0000012 9999952_00000_d_0000245 0000120_04920_d_0000102
 ```
 
-Results and figures are written to `analysis/out/`. The object-level tests use the image as the independent unit through the clustered McNemar test of Durkalski et al. (2003), because the objects of one image are not independent.
+Results and figures are written to `analysis/out/`. The object-level tests use the image as the independent unit through the clustered McNemar test of Durkalski et al. (2003), because the objects of one image are not independent. In this test, the difference of each image is divided by its number of objects.
 
 ## Citation
 
 The paper is under review. The citation will be added after publication.
 
 ```
-E. Doğruluk, "TDW-YOLO: A Lightweight Detector for Tiny Objects in Remote Sensing Images,"
+E. Doğruluk, "TDW-YOLO: A Width-Preserving Lightweight Detector for Tiny Objects in Remote Sensing Images,"
 submitted to IEEE Transactions on Geoscience and Remote Sensing.
 ```
 
